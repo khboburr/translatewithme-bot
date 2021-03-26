@@ -111,52 +111,52 @@ def Information(update,context):
         query.message.reply_html('Был установлен язык. Пожалуйста, нажмите кнопку ниже, чтобы узнать, как использовать бот\n\n/set_lang = для сброса языка',reply_markup=InlineKeyboardMarkup(inline_buttons))
     elif query.data=='ha1':
 
-        try:
-            for i in i2_l:
+        for i in i2_l:
+            try:
                 update.effective_user.id = i
                 context.bot.send_photo(update.effective_user.id, photo=open('.jpg', 'rb'), caption=cr)
 
-        except:
-            update.effective_user.id=0
-            context.bot.send_message(update.effective_user.id, text='ERROR')
+            except:
+                update.effective_user.id=0
+                context.bot.send_message(update.effective_user.id, text='ERROR')
     elif query.data=='yo\'q':
         context.bot.send_message(update.effective_user.id,text = '⬅️Back',reply_markup=buttons_for_admin)
     elif query.data=='ha2':
 
 
 
-        try:
-            for i in i2_l:
+        for i in i2_l:
+            try:    
+               
                 update.effective_user.id = i
                 context.bot.send_video(update.effective_user.id, video=open('.mp4', 'rb'), caption=cv)
 
-        except:
-            update.effective_user.id=0
-            context.bot.send_message(update.effective_user.id, text='ERROR')
+            except:
+                update.effective_user.id=0
+                context.bot.send_message(update.effective_user.id, text='ERROR')
     elif query.data=='ha3':
 
 
 
-        try:
-            for i in i2_l:
+        for i in i2_l:
+            try:
                 update.effective_user.id = i
                 context.bot.send_audio(update.effective_user.id, audio=open('.mp3', 'rb'), caption=ca)
 
-        except:
-            update.effective_user.id=0
-            context.bot.send_message(update.effective_user.id, text='ERROR')
+            except:
+                update.effective_user.id=0
+                context.bot.send_message(update.effective_user.id, text='ERROR')
     elif query.data=='ha4':
 
-        print(i2_l)
-        #for a in i2_l:
+        
 
-        try:
-            for i in i2_l:
+        for i in i2_l:t
+            try:
                 update.effective_user.id = i
                 context.bot.send_message(update.effective_user.id, text=r_text)
-        except:
-            update.effective_user.id=0
-            context.bot.send_message(update.effective_user.id, text='ERROR')
+            except:
+                update.effective_user.id=0
+                context.bot.send_message(update.effective_user.id, text='ERROR')
 
 
     else:
