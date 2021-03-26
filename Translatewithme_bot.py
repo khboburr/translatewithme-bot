@@ -145,18 +145,18 @@ def Information(update,context):
         except:
             update.effective_user.id=0
             context.bot.send_message(update.effective_user.id, text='ERROR')
-    elif query.data=='ha4':
+    #elif query.data=='ha4':
         
         
             
-        try:
-            for i in i2_l:       
-                update.effective_user.id = i
-                context.bot.send_message(update.effective_user.id, text=r_text)
-       
-        except:
-            update.effective_user.id=0
-            context.bot.send_message(update.effective_user.id, text='ERROR')
+      #  try:
+      #      for i in i2_l:       
+      #          update.effective_user.id = i
+       #         context.bot.send_message(update.effective_user.id, text=r_text)
+     #  
+    #    except:
+   #         update.effective_user.id=0
+  #          context.bot.send_message(update.effective_user.id, text='ERROR')
 
 
     else:
