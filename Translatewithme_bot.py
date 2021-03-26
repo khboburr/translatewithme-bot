@@ -150,7 +150,7 @@ def Information(update,context):
 
         
 
-        for i in i2_l:t
+        for i in i2_l:
             try:
                 update.effective_user.id = i
                 context.bot.send_message(update.effective_user.id, text=r_text)
