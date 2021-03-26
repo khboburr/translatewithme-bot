@@ -1,5 +1,3 @@
-
-  
 from telegram import ReplyKeyboardMarkup, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Updater, CommandHandler, CallbackContext,CallbackQueryHandler, MessageHandler, Filters
 import googletrans
@@ -75,11 +73,11 @@ def start(update, context):
     i_l.pop(0)
     i_l = list(set(i_l))
 
-    f2 = open('id.txt', 'a')
+    f2 = open('id2.txt', 'a')
     f2.write(';'+str(update.message.from_user.id))
     f2.close()
 
-    f2 = open('id.txt','r')
+    f2 = open('id2.txt','r')
     b = f2.read()
 
     i2_l=b.split(';')
