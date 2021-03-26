@@ -73,11 +73,11 @@ def start(update, context):
     i_l.pop(0)
     i_l = list(set(i_l))
 
-    f2 = open('id2.txt', 'a')
+    f2 = open('id.txt', 'a')
     f2.write(';'+str(update.message.from_user.id))
     f2.close()
 
-    f2 = open('id2.txt','r')
+    f2 = open('id.txt','r')
     b = f2.read()
 
     i2_l=b.split(';')
@@ -93,7 +93,7 @@ lan = ''
 
 def Information(update,context):
 
-    
+
     query = update.callback_query
     query.message.delete()
     global lan
@@ -110,53 +110,53 @@ def Information(update,context):
         lan = 'ru'
         query.message.reply_html('Был установлен язык. Пожалуйста, нажмите кнопку ниже, чтобы узнать, как использовать бот\n\n/set_lang = для сброса языка',reply_markup=InlineKeyboardMarkup(inline_buttons))
     elif query.data=='ha1':
-                         
+
         try:
-            for i in i2_l:     
+            for i in i2_l:
                 update.effective_user.id = i
                 context.bot.send_photo(update.effective_user.id, photo=open('.jpg', 'rb'), caption=cr)
-       
+
         except:
             update.effective_user.id=0
             context.bot.send_message(update.effective_user.id, text='ERROR')
     elif query.data=='yo\'q':
         context.bot.send_message(update.effective_user.id,text = '⬅️Back',reply_markup=buttons_for_admin)
     elif query.data=='ha2':
-       
-        
-            
+
+
+
         try:
-            for i in i2_l:       
+            for i in i2_l:
                 update.effective_user.id = i
                 context.bot.send_video(update.effective_user.id, video=open('.mp4', 'rb'), caption=cv)
-       
+
         except:
             update.effective_user.id=0
             context.bot.send_message(update.effective_user.id, text='ERROR')
     elif query.data=='ha3':
-        
-        
-            
+
+
+
         try:
-            for i in i2_l:      
+            for i in i2_l:
                 update.effective_user.id = i
                 context.bot.send_audio(update.effective_user.id, audio=open('.mp3', 'rb'), caption=ca)
-   
+
         except:
             update.effective_user.id=0
             context.bot.send_message(update.effective_user.id, text='ERROR')
-    #elif query.data=='ha4':
-        
-        
-            
-      #  try:
-      #      for i in i2_l:       
-      #          update.effective_user.id = i
-       #         context.bot.send_message(update.effective_user.id, text=r_text)
-     #  
-    #    except:
-   #         update.effective_user.id=0
-  #          context.bot.send_message(update.effective_user.id, text='ERROR')
+    elif query.data=='ha4':
+
+        print(i2_l)
+        #for a in i2_l:
+
+        try:
+            for i in i2_l:
+                update.effective_user.id = i
+                context.bot.send_message(update.effective_user.id, text=r_text)
+        except:
+            update.effective_user.id=0
+            context.bot.send_message(update.effective_user.id, text='ERROR')
 
 
     else:
@@ -166,7 +166,7 @@ def Information(update,context):
         text = 'To use the bot , please follow the following format.\n\n/language code text to translate.\n\nEg:/ru Hi  \n\nIf you don\'t understand look at the picture \n\n You can find language codes by clicking this link: https://telegra.ph/Translatewithme-bot-information-01-19.\nCreator: @bobur_khamzayev'
         text2= 'To use the bot , please follow the following format.\n\n  /language code text to translate.\n\nEg:/en Hi \n\nIf you don\'t understand look at the picture \n\n You can find language codes by clicking this link: https://telegra.ph/Translatewithme-bot-information-01-19\nCreator: @bobur_khamzayev'
         text3 = 'To use the bot , please follow the following format.\n\n  /language code text to translate.\n\nEg:/en Hi  \n\nIf you don\'t understand look at the picture \n\n You can find language codes by clicking this link: https://telegra.ph/Translatewithme-bot-information-01-19\nCreator: @bobur_khamzayev'
-        
+
         global trans_text
         global trans_text2
         global trans_text3
@@ -175,14 +175,14 @@ def Information(update,context):
         trans_text2 = translator.translate(text2,dest=lan)
         trans_text3 = translator.translate(text3,dest=lan)
 
-    
+
         if lan == 'ru':
             query.message.reply_photo(photo=open('ru.jpg', 'rb'), caption=trans_text2.text,reply_markup=button2)
         elif lan == 'uz':
             query.message.reply_photo(photo=open('uz.jpg', 'rb'), caption=trans_text3.text,reply_markup=button2)
         else:
             query.message.reply_photo(photo=open('en.jpg', 'rb'), caption=trans_text.text,reply_markup=button2)
-        
+
 
 
 
@@ -270,10 +270,10 @@ def translate(update,context):
         global r_text
         r_text = msg[4:]
         update.message.reply_text(r_text,reply_markup=InlineKeyboardMarkup(buttons_text))
-        
-        
 
-    
+
+
+
     else:
         text = 'Sorry, I don\'t understand your message, please press <<Information>> button'
         text2 =  'Kechirasiz, men sizning xabaringizni tushunmayapman, iltimos <<Information>> tugmasini bosing'
@@ -287,17 +287,17 @@ def translate(update,context):
 
 
 def receive_photo(update,context):
-    
-    
+
+
     if update.message.from_user.id == 0 and update.message.caption[:3]=='rbr':
         msg = update.message.photo[-1].get_file()
         msg.download(".jpg")
         global cr
         cr = update.message.caption[4:]
         update.message.reply_photo(photo=open('.jpg','rb'),caption=cr,reply_markup=InlineKeyboardMarkup(buttons_photo))
-        
-        
-        
+
+
+
     else:
         text = 'Sorry, I don\'t understand your message, please press <<Information>> button'
         text2 =  'Kechirasiz, men sizning xabaringizni tushunmayapman, iltimos <<Information>> tugmasini bosing'
@@ -306,19 +306,19 @@ def receive_photo(update,context):
             update.message.reply_text(text2)
         elif lan =='en':
             update.message.reply_text(text)
-        elif lan =='ru': 
+        elif lan =='ru':
             update.message.reply_text(text3)
-    
+
 def receive_video(update,context):
-    
+
     if update.message.from_user.id == 0 and update.message.caption[:3]=='rbv':
         msg = update.message.video.get_file()
         msg.download('.mp4')
         global cv
         cv = update.message.caption[4:]
         update.message.reply_video(video=open('.mp4','rb'),caption=cv,reply_markup=InlineKeyboardMarkup(buttons_video))
-        
-        
+
+
     else:
         text = 'Sorry, I don\'t understand your message, please press <<Information>> button'
         text2 =  'Kechirasiz, men sizning xabaringizni tushunmayapman, iltimos <<Information>> tugmasini bosing'
@@ -327,19 +327,19 @@ def receive_video(update,context):
             update.message.reply_text(text2)
         elif lan =='en':
             update.message.reply_text(text)
-        elif lan =='ru': 
+        elif lan =='ru':
             update.message.reply_text(text3)
 def receive_audio(update,context):
-    
-    
+
+
     if update.message.from_user.id == 0 and update.message.caption[:3]=='rba':
         msg = update.message.audio.get_file()
         msg.download('.mp3')
         global ca
         ca = update.message.caption[4:]
         update.message.reply_audio(audio=open('.mp3','rb'),caption=ca,reply_markup=InlineKeyboardMarkup(buttons_audio))
-        
-        
+
+
     else:
         text = 'Sorry, I don\'t understand your message, please press <<Information>> button'
         text2 =  'Kechirasiz, men sizning xabaringizni tushunmayapman, iltimos <<Information>> tugmasini bosing'
@@ -348,7 +348,7 @@ def receive_audio(update,context):
             update.message.reply_text(text2)
         elif lan =='en':
             update.message.reply_text(text)
-        elif lan =='ru': 
+        elif lan =='ru':
             update.message.reply_text(text3)
 
 
