@@ -110,11 +110,9 @@ def Information(update,context):
         lan = 'ru'
         query.message.reply_html('Был установлен язык. Пожалуйста, нажмите кнопку ниже, чтобы узнать, как использовать бот\n\n/set_lang = для сброса языка',reply_markup=InlineKeyboardMarkup(inline_buttons))
     elif query.data=='ha1':
-        
-        for i in i2_l:
-            
+                         
             try:
-                       
+                for i in i2_l:     
                 update.effective_user.id = i
                 context.bot.send_photo(update.effective_user.id, photo=open('.jpg', 'rb'), caption=cr)
        
@@ -137,10 +135,10 @@ def Information(update,context):
                 context.bot.send_message(update.effective_user.id, text='ERROR')
     elif query.data=='ha3':
         
-        for i in i2_l:
+        
             
             try:
-                       
+                for i in i2_l:      
                 update.effective_user.id = i
                 context.bot.send_audio(update.effective_user.id, audio=open('.mp3', 'rb'), caption=ca)
        
@@ -149,10 +147,10 @@ def Information(update,context):
                 context.bot.send_message(update.effective_user.id, text='ERROR')
     elif query.data=='ha4':
         print(r_text)
-        for i in i2_l:
+        
             
             try:
-                       
+                for i in i2_l:       
                 update.effective_user.id = i
                 context.bot.send_message(update.effective_user.id, text=r_text)
        
