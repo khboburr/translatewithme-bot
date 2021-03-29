@@ -74,6 +74,17 @@ def start(update, context):
     i_l = list(set(i_l))
     f.close()
     
+    f2 = open('id2.txt', 'a')
+    f2.write(str(update.message.from_user.id))
+    f2.close()
+
+    f2 = open('id2.txt','r')
+    b = f2.read()
+
+    i2_l=a.split(';')
+    i2_l.pop(0)
+    i2_l = list(set(i2_l))
+    f2.close()
 
 
 
@@ -191,12 +202,17 @@ def translate(update,context):
             update.message.reply_text(text)
     elif msg=='Statistics' and update.message.from_user.id==0:
 
-        update.message.reply_text(f"Number of users = {len(set(i_l))}",reply_markup=button2)
+        update.message.reply_text(f"Number of users = {len(set(i2_l))}",reply_markup=button2)
 
 
     elif msg =='Show users' and update.message.from_user.id == 0:
-        update.message.reply_text(list(set(i_l)),reply_markup=button2)
-
+        try:
+            update.message.reply_text(list(set(i_l)),reply_markup=button2)
+        except:
+            msg2 = list(set(i_l))
+            a = len(msg2)//2
+            update.message.reply_text(msg2[:a],reply_markup=button2)
+            update.message.reply_text(msg2[a:],reply_markup=button2)
     elif msg=='Information':
 
         photo_path = 'en.jpg'
