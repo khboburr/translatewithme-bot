@@ -204,7 +204,7 @@ def translate(update,context):
     elif msg=='Statistics' and update.message.from_user.id==0:
 
         update.message.reply_text(f"Number of users = {len(set(i2_l))}",reply_markup=button2)
-    elif msg == "Show user's ID" and update.message.from_user.id==0:
+    elif msg == "Show users' ID" and update.message.from_user.id==0:
         update.message.reply_text(list(set(i2_l)),reply_markup=button2)
     elif msg =='Show users' and update.message.from_user.id == 0:
         try:
