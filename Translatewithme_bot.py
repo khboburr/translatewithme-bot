@@ -6,7 +6,7 @@ translator = Translator()
 from gtts import gTTS
 
 buttons=ReplyKeyboardMarkup([['⬅️Back'],['Information']],resize_keyboard=True)
-buttons_for_admin=ReplyKeyboardMarkup([['Information'],['Statistics'],['Show users'],['⬅️Back']],resize_keyboard=True)
+buttons_for_admin=ReplyKeyboardMarkup([['Information'],['Statistics'],['Show users'],['⬅️Back']["Show users' ID"]],resize_keyboard=True)
 button2 = ReplyKeyboardMarkup([['⬅️Back'],['Information']],resize_keyboard=True)
 inline_buttons = [[InlineKeyboardButton('Information',callback_data='Information')]]
 
@@ -63,26 +63,26 @@ def start(update, context):
 
     update.message.reply_text(trans_text.text,reply_markup=InlineKeyboardMarkup(buttons2))
     f = open('ID.txt', 'a')
-    f.write(';'+str(f'{update.message.from_user.name}:{update.message.from_user.id}'))
+    f.write(','+str(f'{update.message.from_user.name}:{update.message.from_user.id}'))
     f.close()
 
     f = open('ID.txt','r')
     a = f.read()
 
-    i_l=a.split(';')
+    i_l=a.split(',')
     i_l.pop(0)
     i_l = list(set(i_l))
     f.close()
     
     
     f2 = open('id2.txt', 'a')
-    f2.write(";"+str(update.message.from_user.id))
+    f2.write(","+str(update.message.from_user.id))
     f2.close()
 
     f2 = open('id2.txt','r')
     b = f2.read()
 
-    i2_l=b.split(';')
+    i2_l=b.split(',')
     i2_l.pop(0)
     i2_l = list(set(i2_l))
     f2.close()
@@ -204,8 +204,8 @@ def translate(update,context):
     elif msg=='Statistics' and update.message.from_user.id==0:
 
         update.message.reply_text(f"Number of users = {len(set(i2_l))}",reply_markup=button2)
-
-
+    elif msg == "Show user's ID" and update.message.from_user.id==0:
+        update.message.reply_text(list(set(i2_l)),reply_markup=button2)
     elif msg =='Show users' and update.message.from_user.id == 0:
         try:
             update.message.reply_text(list(set(i_l)),reply_markup=button2)
