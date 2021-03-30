@@ -273,7 +273,7 @@ def translate(update,context):
                 update.message.reply_audio(open(' .mp3','rb'),caption=ans.text+'\n\n'+'© @Translatewithme_bot')
 
             except:
-                update.message.reply_text(ans.text)
+                update.message.reply_text(ans.text'\n\n'+'© @Translatewithme_bot')
     elif  msg[:3]=='rbt' and update.message.from_user.id==0:
         global r_text
         r_text = msg[4:]
