@@ -6,7 +6,7 @@ translator = Translator()
 from gtts import gTTS
 
 buttons=ReplyKeyboardMarkup([['⬅️Back'],['Information']],resize_keyboard=True)
-buttons_for_admin=ReplyKeyboardMarkup([['Information'],['Statistics'],['Show users'],['⬅️Back']["Show users' ID"]],resize_keyboard=True)
+buttons_for_admin=ReplyKeyboardMarkup([['Information'],['Statistics'],['Show users'],["Show users' ID"],['⬅️Back']],resize_keyboard=True)
 button2 = ReplyKeyboardMarkup([['⬅️Back'],['Information']],resize_keyboard=True)
 inline_buttons = [[InlineKeyboardButton('Information',callback_data='Information')]]
 
