@@ -74,6 +74,7 @@ def start(update, context):
     i_l = list(set(i_l))
     f.close()
     
+    
     f2 = open('id2.txt', 'a')
     f2.write(";"+str(update.message.from_user.id))
     f2.close()
