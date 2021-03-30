@@ -270,7 +270,7 @@ def translate(update,context):
                 msg = update.message.text
                 m = gTTS(text=ans.text,lang=det.lang,slow='False')
                 m.save(" .mp3")
-                update.message.reply_audio(open(' .mp3','rb'),caption=ans.text+'\n\n'+'@Translatewithme_bot')
+                update.message.reply_audio(open(' .mp3','rb'),caption=ans.text+'\n\n'+'© @Translatewithme_bot')
 
             except:
                 update.message.reply_text(ans.text)
