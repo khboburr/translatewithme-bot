@@ -202,8 +202,9 @@ def translate(update,context):
         else:
             update.message.reply_text(text)
     elif msg=='Statistics' and update.message.from_user.id==0:
-
         update.message.reply_text(f"Number of users = {len(set(i2_l))}",reply_markup=button2)
+    elif msg =='/developer':
+        update.message.reply_text('👨‍💻: @bobur_khamzayev')
     elif msg == "Show users' ID" and update.message.from_user.id==0:
         update.message.reply_text(list(set(i2_l)),reply_markup=button2)
     elif msg =='Show users' and update.message.from_user.id == 0:
