@@ -205,7 +205,7 @@ def translate(update,context):
         for n in num:
             
             for i in n:
-                msg5_text = f'📈Statistics:\n\nNumber of users - {i+len(t)}'
+                msg5_text = f'📈Statistics:\n\nNumber of users - {i+t}'
         conn.commit()
         conn.close()
         update.message.reply_text(msg5_text)    
