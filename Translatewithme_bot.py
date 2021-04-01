@@ -201,11 +201,11 @@ def translate(update,context):
         conn = sqlite3.connect('users.db')
         cur = conn.cursor()
         num = cur.execute("SELECT COUNT(*) FROM users")
-        t = ["0", "0", "0", "0", "0", "0", "0", "0\n", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]
+        t = 26
         for n in num:
             
             for i in n:
-                msg5_text = f'📈Statistics:\n\nNumber of users - <{i+len(t)}'
+                msg5_text = f'📈Statistics:\n\nNumber of users - {i+len(t)}'
         conn.commit()
         conn.close()
         update.message.reply_text(msg5_text)    
