@@ -205,10 +205,10 @@ def translate(update,context):
         for n in num:
             
             for i in n:
-                msg_text = f'📈Statistics:\n\nNumber of users - <b>{i+len(t)}</b>'
+                msg5_text = f'📈Statistics:\n\nNumber of users - <{i+len(t)}'
         conn.commit()
         conn.close()
-        update.message.reply_html(msg_text,parse_mode='HTML')    
+        update.message.reply_text(msg5_text)    
     elif msg =='/developer':
         update.message.reply_text('👨‍💻: @bobur_khamzayev')
     
