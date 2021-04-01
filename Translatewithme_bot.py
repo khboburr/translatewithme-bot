@@ -201,7 +201,7 @@ def translate(update,context):
         conn = sqlite3.connect('users.db')
         cur = conn.cursor()
         num = cur.execute("SELECT COUNT(*) FROM users")
-        t = ["0", "0", "0", "0", "0", "0", "0", "0\n", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]
+        t = ["0", "0", "0", "0", "0", "0", "0", "0\n", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]
         for n in num:
             
             for i in n:
