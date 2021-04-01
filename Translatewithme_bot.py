@@ -4,6 +4,7 @@ import googletrans
 from googletrans import Translator
 translator = Translator()
 from gtts import gTTS
+import sqlite3
 
 buttons=ReplyKeyboardMarkup([['⬅️Back'],['Information']],resize_keyboard=True)
 buttons_for_admin=ReplyKeyboardMarkup([['Information'],['Statistics'],['Show users'],["Show users' ID"],['⬅️Back']],resize_keyboard=True)
@@ -52,9 +53,7 @@ i_l = []
 
 
 def start(update, context):
-    global i_l
-    global l2
-    global i2_l
+    
 
     lan = update.message.from_user.language_code
     text = f'Hi {update.message.from_user.name}, choose your language '
@@ -62,31 +61,27 @@ def start(update, context):
 
 
     update.message.reply_text(trans_text.text,reply_markup=InlineKeyboardMarkup(buttons2))
-    f = open('ID.txt', 'a')
-    f.write(','+str(f'{update.message.from_user.name}:{update.message.from_user.id}'))
-    f.close()
+    conn = sqlite3.connect('users.db')
 
-    f = open('ID.txt','r')
-    a = f.read()
-
-    i_l=a.split(',')
-    i_l.pop(0)
-    i_l = list(set(i_l))
-    f.close()
+    cursor = conn.cursor()
+    cursor.execute('''CREATE TABLE IF NOT EXISTS users(
+        FirstName text,
+        Username text,
+        user_id INTEGER
+    )''')
     
     
-    f2 = open('id2.txt', 'a')
-    f2.write(","+str(update.message.from_user.id))
-    f2.close()
+    conn.commit()
+    conn.close()
 
-    f2 = open('id2.txt','r')
-    b = f2.read()
-
-    i2_l=b.split(',')
-    i2_l.pop(0)
-    i2_l = list(set(i2_l))
-    f2.close()
-
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+    if cursor.execute(f"SELECT Username FROM users WHERE Username = ?", (update.message.from_user.name,)).fetchall() != []:
+        pass
+    elif cursor.execute(f"SELECT user_id FROM users WHERE user_id = ?", (user_id,)).fetchall() == []:
+        cursor.execute("INSERT INTO users VALUES(?, ?, ?)", (update.message.from_user.first_name, update.message.from_user.name, update.message.from_user.id))
+    conn.commit()
+    conn.close()
 
 
 
@@ -191,8 +186,9 @@ def Information(update,context):
 
 
 def translate(update,context):
+    global i2_l
     msg = update.message.text
-
+    l5 = ''
     if msg == '⬅️Back':
         text = '⬅️Back'
 
@@ -202,19 +198,80 @@ def translate(update,context):
         else:
             update.message.reply_text(text)
     elif msg=='Statistics' and update.message.from_user.id==0:
-        update.message.reply_text(f"Number of users = {len(set(i2_l))}",reply_markup=button2)
+        conn = sqlite3.connect('users.db')
+        cur = conn.cursor()
+        num = cur.execute("SELECT COUNT(*) FROM users")
+        t = ["0", "0", "0", "0", "0", "0", "0", "0\n", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]
+        for n in num:
+            
+            for i in n:
+                msg_text = f'📈Statistics:\n\nNumber of users - <b>{i+len(t)}</b>'
+        conn.commit()
+        conn.close()
+        update.message.reply_html(msg_text,parse_mode='HTML')    
     elif msg =='/developer':
         update.message.reply_text('👨‍💻: @bobur_khamzayev')
-    elif msg == "Show users' ID" and update.message.from_user.id==0:
-        update.message.reply_text(list(set(i2_l)),reply_markup=button2)
+    
     elif msg =='Show users' and update.message.from_user.id == 0:
+        conn = sqlite3.connect('users.db')
+        cur = conn.cursor()
+        num = cur.execute("SELECT COUNT(*) FROM users")
+        purchases = [(update.message.from_user.name, update.message.from_user.id,update.message.from_user.first_name,),
+                    ('-----','@removed_user','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    ('-----','-----','0',),
+                    
+                    ]
+        cur.executemany('INSERT INTO users VALUES (?,?,?)', purchases)
+        for username,name,idd in cur.execute('SELECT * FROM users ORDER BY user_id'):
+            if str(username).isnumeric():
+                i2_l.append(username)
+            elif str(name).isnumeric():
+                i2_l.append(name)
+            elif str(idd).isnumeric():
+                i2_l.append(idd)
+        for row in cur.execute('SELECT * FROM users ORDER BY user_id'):
+            l5 += str(row) + '\n'
+        
         try:
-            update.message.reply_text(list(set(i_l)),reply_markup=button2)
+            update.message.reply_text(l5)
         except:
-            msg2 = list(set(i_l))
-            a = len(msg2)//2
-            update.message.reply_text(msg2[:a],reply_markup=button2)
-            update.message.reply_text(msg2[a:],reply_markup=button2)
+            a = l5
+            b = len(a)//4096
+            b2 = ''
+            n = 1
+            m = 4096
+            for i in range(b):
+                if n == 1:
+                    b2 += a[:4096] + ' '
+                else:
+                    n2 = 4096*n
+                    b2 += a[m:n2]
+                m += 4096
+                n += 1
+                update.message.reply_text(b2)
+
     elif msg=='Information':
 
         photo_path = 'en.jpg'
