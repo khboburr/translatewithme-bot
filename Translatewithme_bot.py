@@ -76,9 +76,9 @@ def start(update, context):
 
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
-    if cursor.execute(f"SELECT Username FROM users WHERE Username = ?", (update.message.from_user.name,)).fetchall() != []:
+    if cursor.execute(f"SELECT user_id FROM users WHERE user_id = ?", (update.message.from_user.id,)).fetchall() != []:
         pass
-    elif cursor.execute(f"SELECT user_id FROM users WHERE user_id = ?", (user_id,)).fetchall() == []:
+    elif cursor.execute(f"SELECT user_id FROM users WHERE user_id = ?", (update.message.from_user.id,)).fetchall() == []:
         cursor.execute("INSERT INTO users VALUES(?, ?, ?)", (update.message.from_user.first_name, update.message.from_user.name, update.message.from_user.id))
     conn.commit()
     conn.close()
