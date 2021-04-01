@@ -6,9 +6,9 @@ translator = Translator()
 from gtts import gTTS
 import sqlite3
 
-buttons=ReplyKeyboardMarkup([['⬅️Back'],['Information']],resize_keyboard=True)
-buttons_for_admin=ReplyKeyboardMarkup([['Information'],['Statistics'],['Show users'],["Show users' ID"],['⬅️Back']],resize_keyboard=True)
-button2 = ReplyKeyboardMarkup([['⬅️Back'],['Information']],resize_keyboard=True)
+buttons=ReplyKeyboardMarkup([['Information']],resize_keyboard=True)
+buttons_for_admin=ReplyKeyboardMarkup([['Information'],['Statistics'],['Show users'],['⬅️Back']],resize_keyboard=True)
+button2 = ReplyKeyboardMarkup([['Information']],resize_keyboard=True)
 inline_buttons = [[InlineKeyboardButton('Information',callback_data='Information')]]
 
 
