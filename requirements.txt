@@ -1,3 +1,4 @@
-python-telegram-bot
-gtts
-googletrans==3.1.0a0
+python-telegram-bot>=22,<23
+python-dotenv>=1.0
+googletrans==4.0.2
+gTTS>=2.5
